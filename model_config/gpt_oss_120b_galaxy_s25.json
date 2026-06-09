@@ -1,0 +1,54 @@
+{
+  "_comment": "GPT-OSS 120B inference config – optimised for Galaxy S25 (Snapdragon 8 Elite) with 4 GB RAM budget",
+
+  "model": {
+    "architecture": "llama",
+    "n_vocab":     32000,
+    "n_embd":      8192,
+    "n_layers":    96,
+    "n_heads":     64,
+    "n_kv_heads":  8,
+    "n_ff":        28672,
+    "rope_theta":  500000.0,
+    "rms_eps":     1e-5
+  },
+
+  "quantisation": {
+    "format":          "GGUF",
+    "quant_type":      "Q4_K_M",
+    "model_size_gb":   67.0,
+    "bits_per_weight": 4.5,
+    "_note": "Q4_K_M: 4-bit weights with 6-bit scales per super-block of 256. Better quality than Q4_0 at same size."
+  },
+
+  "memory_budget": {
+    "total_ram_gb":         4.0,
+    "kv_cache_mb":          402,
+    "activations_scratch_mb": 256,
+    "perm_small_tensors_mb":  64,
+    "_note": "Weights are mmap'd from UFS storage – not counted against RAM. OS page-evicts cold layers automatically."
+  },
+
+  "inference": {
+    "max_seq":           512,
+    "n_threads":         4,
+    "temperature":       0.7,
+    "top_p":             0.9,
+    "top_k":             40,
+    "repetition_penalty": 1.1,
+    "use_prefetch":      true,
+    "_note": "prefetch: MADV_WILLNEED on next layer while computing current layer. Critical for UFS throughput."
+  },
+
+  "hardware": {
+    "device":        "Samsung Galaxy S25",
+    "soc":           "Snapdragon 8 Elite (SM8750)",
+    "cpu_cores":     "2× Oryon V3 Prime @4.47GHz + 6× Oryon V3 Perf @3.53GHz",
+    "ram":           "12 GB LPDDR5X @ 77.4 GB/s",
+    "storage":       "UFS 4.0 @ ~3 GB/s sequential read",
+    "npu":           "Hexagon NPU (QNN SDK – future)",
+    "expected_tok_s": "0.4 – 0.8 tok/s  (memory-bandwidth bound)"
+  },
+
+  "model_path_default": "/sdcard/models/gpt-oss-120b-q4km.gguf"
+}

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/bg_dark">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="GPT-OSS 120B · Galaxy S25"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ready"
+            android:textColor="@color/accent_green"
+            android:textSize="13sp"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Model path input -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Model path (GGUF)"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"/>
+
+        <EditText
+            android:id="@+id/editModelPath"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="/sdcard/models/gpt-oss-120b-q4km.gguf"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint"
+            android:background="@drawable/bg_input"
+            android:padding="10dp"
+            android:textSize="12sp"
+            android:singleLine="true"
+            android:inputType="textUri"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp"/>
+
+        <Button
+            android:id="@+id/btnLoadModel"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Load Model"
+            android:backgroundTint="@color/accent_blue"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Mem stats -->
+        <TextView
+            android:id="@+id/tvMemStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone"/>
+
+        <!-- Progress bar -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:indeterminate="true"
+            android:progressTint="@color/accent_green"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone"/>
+
+        <!-- Prompt input -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Prompt"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"/>
+
+        <EditText
+            android:id="@+id/editPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:hint="Write your prompt here…"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint"
+            android:background="@drawable/bg_input"
+            android:padding="10dp"
+            android:textSize="14sp"
+            android:gravity="top"
+            android:inputType="textMultiLine"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Action buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnGenerate"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Generate"
+                android:backgroundTint="@color/accent_green"
+                android:textColor="@color/bg_dark"
+                android:textStyle="bold"/>
+
+            <Button
+                android:id="@+id/btnStop"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Stop"
+                android:backgroundTint="@color/accent_red"
+                android:textColor="@color/text_primary"
+                android:layout_marginStart="8dp"
+                android:visibility="gone"/>
+        </LinearLayout>
+
+        <!-- Error message -->
+        <TextView
+            android:id="@+id/tvError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/accent_red"
+            android:textSize="12sp"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone"/>
+
+        <!-- Output -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Output"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"/>
+
+        <TextView
+            android:id="@+id/tvOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="200dp"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:fontFamily="monospace"
+            android:background="@drawable/bg_output"
+            android:padding="12dp"
+            android:layout_marginTop="4dp"
+            android:textIsSelectable="true"/>
+
+    </LinearLayout>
+</ScrollView>
